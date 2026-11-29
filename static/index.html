@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f6f6ef">
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/style.css">
+  <script src="/board.js" defer></script>
+  <title>Skeemfeed — My feeds</title>
+</head>
+<body>
+  <a class="skip" href="#feeds">Skip to feeds</a>
+  <header class="masthead">
+    <div class="shell masthead-inner">
+      <div class="brand"><span class="signal" aria-hidden="true"><i></i></span>Skeemfeed</div>
+      <div class="masthead-tools">
+        <time id="today"></time>
+        <details class="config">
+          <summary><span class="file-icon" aria-hidden="true"></span><span id="filename">feeds.txt</span></summary>
+          <div class="config-panel">
+            <strong>Feed sources</strong>
+            <code id="filepath">feeds.txt</code>
+            <p>Add one RSS, Atom, or subreddit URL per line. Save the file and refresh the board to apply your changes.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="board-head shell" aria-labelledby="board-title">
+      <div class="title-group"><h1 id="board-title">My feeds</h1><span id="count" hidden></span></div>
+      <div class="board-actions">
+        <span class="schedule">Auto-refresh · 10 min</span>
+        <button type="button" id="refresh"><span class="refresh-icon" aria-hidden="true">⟳</span>Refresh</button>
+      </div>
+    </section>
+    <div id="notice" role="status" hidden></div>
+    <div id="feeds" tabindex="-1" class="grid"></div>
+    <noscript>Enable JavaScript to load and refresh your feeds.</noscript>
+    <div class="sr-only" id="status" role="status"></div>
+  </main>
+  <template id="feed-card">
+    <article class="card">
+      <header class="card-head">
+        <span class="monogram" aria-hidden="true"></span>
+        <div class="source">
+          <h2></h2>
+          <span class="domain"></span>
+        </div>
+      </header>
+      <ul class="stories"></ul>
+      <footer class="card-foot">
+        <p class="message" hidden></p>
+        <span class="item-count"></span>
+        <button type="button" class="expand" aria-expanded="false" hidden></button>
+      </footer>
+    </article>
+  </template>
+</body>
+</html>
